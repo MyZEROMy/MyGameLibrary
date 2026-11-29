@@ -91,31 +91,29 @@ MyGameLibrary/
 
 ---
 
-## 🚀 執行方式
+## 執行方式
 
-### 方法一：執行 Python 程式
+### 環境需求
 
-先安裝 Pillow：
+- Python 3.12 或以上版本
 
-```bash
-pip install Pillow
-```
+### 安裝步驟
 
-接著執行：
+1. 下載或 Clone 此專案。
+2. 開啟終端機，進入專案資料夾。
+3. 安裝必要套件：
 
-```bash
-python gui_test.py
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 方法二：執行 Windows EXE
+4. 執行程式：
 
-進入 `release_test/MyGameLibrary/` 資料夾，執行：
+   ```bash
+   python gui_test.py
+   ```
 
-```text
-MyGameLibrary.exe
-```
-
-請確保 `games.json`、`genres.json` 和 `covers` 資料夾與 EXE 位於相同的程式資料夾中。
+首次啟動時，程式會自動建立遊戲與類型資料檔案。
 
 ---
 ## 專案畫面
