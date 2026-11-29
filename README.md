@@ -158,3 +158,20 @@ MyGameLibrary.exe
 **Language:** Python  
 **Platform:** Windows Desktop Application  
 **Status:** Core Features Completed
+
+## 開發技術與實作重點
+
+### 1. 模組化程式設計
+將圖形介面與遊戲資料處理功能分開，讓程式結構更容易維護與擴充。
+
+### 2. JSON 資料管理
+使用 JSON 儲存遊戲與類型資料，讓使用者重新開啟程式後仍能保留資料。
+
+### 3. 檔案路徑管理
+使用 Python `pathlib` 處理檔案路徑，並針對一般 Python 執行環境與 PyInstaller 打包環境進行不同的路徑設定。
+
+### 4. 圖形介面設計
+使用 Tkinter 建立桌面管理介面，包含側邊導覽列、統計資訊、遊戲清單與詳細資訊視窗。
+
+### 5. 程式打包
+使用 PyInstaller 將 Python 程式打包成 Windows 可執行檔（EXE），並進行實際執行測試。
