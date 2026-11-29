@@ -118,7 +118,11 @@ MyGameLibrary.exe
 請確保 `games.json`、`genres.json` 和 `covers` 資料夾與 EXE 位於相同的程式資料夾中。
 
 ---
+## 專案畫面
 
+### 總覽頁面
+
+![My Game Library Dashboard](screenshots/dashboard.png)
 ## 📌 開發成果
 
 本專案完成了從基礎 Python 程式、圖形化介面設計、資料管理，到 Windows EXE 打包的完整開發流程。
