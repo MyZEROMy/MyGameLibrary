@@ -1,0 +1,22 @@
+
+# Python 暫存檔
+__pycache__/
+*.py[cod]
+
+# PyInstaller 建置資料
+build/
+dist/
+build_test/
+release/
+release_test/
+
+# 舊版備份
+backup/
+
+# 個人遊戲資料與封面
+games.json
+genres.json
+covers/
+
+# 編輯器設定
+.vscode/

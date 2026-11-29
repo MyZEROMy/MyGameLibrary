@@ -1,0 +1,143 @@
+### 使用 Python 執行
+
+1. 安裝 Python 3.12 或更新版本。
+2. 安裝 Pillow：
+
+   pip install Pillow
+
+3. 執行 gui_test.py。
+
+首次啟動時，程式會自動建立 games.json 和 genres.json，
+不需要手動準備資料檔案。
+# 🎮 My Game Library
+
+**My Game Library** 是一款使用 Python 開發的個人遊戲收藏管理系統，透過圖形化介面管理遊戲資料、分類、封面圖片及遊玩進度。
+
+本專案從基礎 Python 程式開始，逐步開發成具有完整管理功能的 Windows 桌面應用程式。
+
+---
+
+## ✨ 功能特色
+
+### 📊 遊戲總覽
+- 顯示遊戲數量統計
+- 分類統計遊玩狀態
+- 管理個人遊戲收藏
+
+### 🎮 遊戲管理
+- 新增遊戲
+- 修改遊戲資料
+- 刪除遊戲
+- 查看遊戲詳細資訊
+
+### 🗂️ 遊戲分類
+- 新增遊戲類型
+- 修改類型名稱
+- 刪除未使用的類型
+- 防止刪除仍有遊戲使用的類型
+
+### 🔍 搜尋與篩選
+- 依遊戲名稱搜尋
+- 依遊戲類型篩選
+- 依名稱、類型及遊玩狀態排序
+
+### 🖼️ 封面管理
+- 新增遊戲封面
+- 顯示遊戲封面圖片
+- 管理封面圖片檔案
+
+### 💾 資料保存
+- 使用 JSON 儲存遊戲資料
+- 使用 JSON 獨立管理遊戲類型
+- 重新啟動後保留資料
+
+---
+
+## 🛠️ 使用技術
+
+| 技術 | 用途 |
+|---|---|
+| Python 3.12 | 主要開發語言 |
+| Tkinter | 圖形化使用者介面 |
+| JSON | 資料儲存 |
+| Pillow | 圖片處理 |
+| pathlib | 檔案路徑管理 |
+| PyInstaller | Windows EXE 打包 |
+
+---
+
+## 📁 專案結構
+
+```text
+MyGameLibrary/
+│
+├── gui_test.py
+├── game_functions.py
+├── main.py
+│
+├── games.json
+├── genres.json
+│
+├── covers/
+│
+├── MyGameLibrary.ico
+├── MyGameLibrary.spec
+│
+├── README.md
+│
+├── backup/
+└── release_test/
+```
+
+---
+
+## 🚀 執行方式
+
+### 方法一：執行 Python 程式
+
+先安裝 Pillow：
+
+```bash
+pip install Pillow
+```
+
+接著執行：
+
+```bash
+python gui_test.py
+```
+
+### 方法二：執行 Windows EXE
+
+進入 `release_test/MyGameLibrary/` 資料夾，執行：
+
+```text
+MyGameLibrary.exe
+```
+
+請確保 `games.json`、`genres.json` 和 `covers` 資料夾與 EXE 位於相同的程式資料夾中。
+
+---
+
+## 📌 開發成果
+
+本專案完成了從基礎 Python 程式、圖形化介面設計、資料管理，到 Windows EXE 打包的完整開發流程。
+
+透過這個專案，實際練習了：
+
+- Python 函式與模組化設計
+- Tkinter GUI 開發
+- JSON 檔案讀寫
+- CRUD 資料管理
+- 圖片處理與檔案管理
+- 程式除錯與功能測試
+- PyInstaller 應用程式打包
+
+---
+
+## 👨‍💻 Project
+
+**Project Name:** My Game Library  
+**Language:** Python  
+**Platform:** Windows Desktop Application  
+**Status:** Core Features Completed
