@@ -1,68 +1,47 @@
-### 使用 Python 執行
+# 🎮 My Game Library 2.0
 
-1. 安裝 Python 3.12 或更新版本。
-2. 安裝 Pillow：
+**My Game Library** 是一款使用 Python 開發的 Windows 桌面個人遊戲收藏管理系統，提供圖形化介面管理遊戲資料、自訂分類、封面圖片及遊玩進度。
 
-   pip install Pillow
-
-3. 執行 gui_test.py。
-
-首次啟動時，程式會自動建立 games.json 和 genres.json，
-不需要手動準備資料檔案。
-# 🎮 My Game Library
-
-**My Game Library** 是一款使用 Python 開發的個人遊戲收藏管理系統，透過圖形化介面管理遊戲資料、分類、封面圖片及遊玩進度。
-
-本專案從基礎 Python 程式開始，逐步開發成具有完整管理功能的 Windows 桌面應用程式。
+在 **2.0 版本** 中，專案重點從單純的功能實作升級為**工程品質重構**，導入分層架構設計、獨立使用者資料路徑管理、原子寫入防呆機制，以及 `pytest` 自動化測試。
 
 ---
 
 ## ✨ 功能特色
 
-### 📊 遊戲總覽
-- 顯示遊戲數量統計
-- 分類統計遊玩狀態
-- 管理個人遊戲收藏
+### 📊 遊戲總覽與統計
+- 即時統計全部遊戲數量及各遊玩狀態（尚未遊玩、遊玩中、已完成）分布
+- 快速預覽最近新增的遊戲收藏
 
-### 🎮 遊戲管理
-- 新增遊戲
-- 修改遊戲資料
-- 刪除遊戲
-- 查看遊戲詳細資訊
+### 🎮 遊戲資料管理（CRUD）
+- 新增、修改、刪除遊戲及查看詳細資訊
+- 每筆遊戲皆配置獨立 **UUID 識別碼**，確保在任何篩選與排序狀態下都能精準操作
+- 延遲複製封面圖片機制，避免取消新增時產生孤兒圖片檔案
 
-### 🗂️ 遊戲分類
-- 新增遊戲類型
-- 修改類型名稱
-- 刪除未使用的類型
-- 防止刪除仍有遊戲使用的類型
+### 🗂️ 遊戲類型管理
+- 新增、修改及刪除遊戲類型
+- **連動更新與防呆**：修改類型名稱時自動同步更新所有關聯遊戲，並實作存檔失敗回滾（Rollback）機制；禁止刪除仍有遊戲使用的類型
 
-### 🔍 搜尋與篩選
-- 依遊戲名稱搜尋
-- 依遊戲類型篩選
-- 依名稱、類型及遊玩狀態排序
+### 🔍 搜尋、篩選與排序
+- 支援依遊戲名稱關鍵字模糊搜尋、依遊戲類型篩選及依遊玩狀態檢視
+- 支援依遊戲名稱、類型及遊玩狀態排序
 
-### 🖼️ 封面管理
-- 新增遊戲封面
-- 顯示遊戲封面圖片
-- 管理封面圖片檔案
-
-### 💾 資料保存
-- 使用 JSON 儲存遊戲資料
-- 使用 JSON 獨立管理遊戲類型
-- 重新啟動後保留資料
+### 💾 資料安全與備份便利性
+- **程式與資料分離**：使用者資料獨立存放於系統 `AppData\Local\MyGameLibrary`，重新打包或更新版本不會覆蓋原有紀錄
+- **原子寫入（Atomic Write）**：透過 `.tmp` 暫存檔寫入後再取代正式檔案，降低寫入中斷導致 JSON 損毀的風險
+- 側邊欄內建「開啟資料夾」快捷按鈕，方便隨時檢視或手動備份資料
 
 ---
 
 ## 🛠️ 使用技術
 
-| 技術 | 用途 |
+| 技術 / 工具 | 用途 |
 |---|---|
 | Python 3.12 | 主要開發語言 |
-| Tkinter | 圖形化使用者介面 |
-| JSON | 資料儲存 |
-| Pillow | 圖片處理 |
-| pathlib | 檔案路徑管理 |
-| PyInstaller | Windows EXE 打包 |
+| Tkinter | 圖形化使用者介面（GUI） |
+| Pillow (PIL) | 遊戲封面圖片驗證與縮圖處理 |
+| JSON & pathlib | 本地端資料持久化與跨環境路徑管理 |
+| pytest | 核心邏輯與資料持久化自動化測試 |
+| PyInstaller | 打包為 Windows 獨立執行檔（EXE） |
 
 ---
 
@@ -71,137 +50,13 @@
 ```text
 MyGameLibrary/
 │
-├── gui_test.py
-├── game_functions.py
-├── main.py
+├── main.py                  # 應用程式進入點與 Tkinter 視窗介面層
+├── game_service.py          # 商業邏輯層（遊戲與類型 CRUD、查詢排序、資料驗證與存檔）
+├── paths.py                 # 路徑管理模組（集中管理 AppData 資料目錄與測試路徑抽換）
+├── test_game_service.py     # pytest 自動化測試套件
 │
-├── games.json
-├── genres.json
-│
-├── covers/
-│
-├── MyGameLibrary.ico
-├── MyGameLibrary.spec
-│
-├── README.md
-│
-├── backup/
-└── release_test/
-```
-
----
-
-## 執行方式
-
-### 環境需求
-
-- Python 3.12 或以上版本
-
-### 安裝步驟
-
-1. 下載或 Clone 此專案。
-2. 開啟終端機，進入專案資料夾。
-3. 安裝必要套件：
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. 執行程式：
-
-   ```bash
-   python gui_test.py
-   ```
-
-首次啟動時，程式會自動建立遊戲與類型資料檔案。
-
----
-## 專案畫面
-
-### 總覽頁面
-
-![My Game Library Dashboard](screenshots/dashboard.png)
-
-### 全部遊戲頁面
-
-![My Game Library Games](screenshots/games.png)
-
-### 遊戲詳細資訊頁面
-
-![My Game Library Detail](screenshots/game_detail.png)
-
-### 類型管理頁面
-
-![My Game Library Genre Management](screenshots/genre_management.png)
-
-## 📌 開發成果
-
-本專案完成了從基礎 Python 程式、圖形化介面設計、資料管理，到 Windows EXE 打包的完整開發流程。
-
-透過這個專案，實際練習了：
-
-- Python 函式與模組化設計
-- Tkinter GUI 開發
-- JSON 檔案讀寫
-- CRUD 資料管理
-- 圖片處理與檔案管理
-- 程式除錯與功能測試
-- PyInstaller 應用程式打包
-
----
-
-## 👨‍💻 Project
-
-**Project Name:** My Game Library  
-**Language:** Python  
-**Platform:** Windows Desktop Application  
-**Status:** Core Features Completed
-
-## 開發技術與實作重點
-
-### 1. 模組化程式設計
-將圖形介面與遊戲資料處理功能分開，讓程式結構更容易維護與擴充。
-
-### 2. JSON 資料管理
-使用 JSON 儲存遊戲與類型資料，讓使用者重新開啟程式後仍能保留資料。
-
-### 3. 檔案路徑管理
-使用 Python `pathlib` 處理檔案路徑，並針對一般 Python 執行環境與 PyInstaller 打包環境進行不同的路徑設定。
-
-### 4. 圖形介面設計
-使用 Tkinter 建立桌面管理介面，包含側邊導覽列、統計資訊、遊戲清單與詳細資訊視窗。
-
-### 5. 程式打包
-使用 PyInstaller 將 Python 程式打包成 Windows 可執行檔（EXE），並進行實際執行測試。
-
-## 開發挑戰與解決方式
-
-### 1. 執行環境的檔案路徑問題
-
-**遇到的問題：**
-
-Python 程式直接執行與 PyInstaller 打包成 EXE 後，程式所在位置的判斷方式不同，可能造成資料檔案無法正常讀取。
-
-**解決方式：**
-
-使用 `sys.frozen` 判斷目前的執行環境，搭配 `pathlib` 設定正確的資料路徑。
-
-### 2. 遊戲資料保存問題
-
-**遇到的問題：**
-
-打包程式時，如果沒有妥善處理資料檔案的位置，可能造成原有遊戲資料無法正常讀取。
-
-**解決方式：**
-
-將遊戲資料與程式分開保存，使用外部 JSON 檔案管理資料，並測試打包後的執行結果。
-
-### 3. GitHub 公開資料管理
-
-**遇到的問題：**
-
-公開程式碼時，需要避免將個人遊戲清單與封面圖片等資料一併公開。
-
-**解決方式：**
-
-使用 `.gitignore` 排除個人資料、封面圖片、備份資料與打包產物，只公開必要的程式碼與作品展示圖片。
+├── MyGameLibrary.ico        # 應用程式圖示
+├── MyGameLibrary.spec       # PyInstaller 打包設定檔
+├── requirements.txt         # 專案相依套件清單
+├── screenshots/             # 介面展示截圖
+└── README.md                # 專案說明文件

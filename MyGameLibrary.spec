@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['gui_test.py'],
+    ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('MyGameLibrary.ico', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
