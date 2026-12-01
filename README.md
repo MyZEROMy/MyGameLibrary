@@ -60,3 +60,69 @@ MyGameLibrary/
 ├── requirements.txt         # 專案相依套件清單
 ├── screenshots/             # 介面展示截圖
 └── README.md                # 專案說明文件
+```
+
+---
+
+## 🚀 執行與測試方式
+
+### 1. 環境需求
+- Python 3.12 或以上版本
+
+### 2. 安裝相依套件
+```bash
+git clone https://github.com/MyZEROMy/MyGameLibrary.git
+cd MyGameLibrary
+pip install -r requirements.txt
+```
+
+### 3. 啟動應用程式
+```bash
+python main.py
+```
+*(首次啟動時，程式會自動於 `AppData\Local\MyGameLibrary` 建立所需的資料夾與 JSON 檔案。)*
+
+### 4. 執行自動化測試
+```bash
+pytest -v
+```
+
+---
+
+## 🖼️ 專案畫面
+
+### 操作流程展示
+![My Game Library Demo](screenshots/demo.gif)
+
+### 總覽頁面
+![My Game Library Dashboard](screenshots/dashboard.png)
+
+### 全部遊戲頁面
+![My Game Library Games](screenshots/games.png)
+
+### 遊戲詳細資訊頁面
+![My Game Library Detail](screenshots/game_detail.png)
+
+### 類型管理頁面
+![My Game Library Genre Management](screenshots/genre_management.png)
+
+---
+
+## 🏗️ 2.0 架構設計與技術亮點
+
+### 1. 關注點分離（Separation of Concerns）
+將原本耦合在單一檔案的邏輯拆分為三層：
+- **`paths.py`**：透過依賴注入（Dependency Injection）管理檔案路徑，讓正式環境預設使用 `AppData\Local`，自動化測試時則可無痛切換至臨時目錄。
+- **`game_service.py`**：封裝所有資料驗證、搜尋排序與檔案讀寫邏輯，不依賴任何 GUI 元件，確保核心邏輯可獨立測試。
+- **`main.py`**：專注於畫面渲染與使用者互動，透過服務層回傳的狀態與訊息顯示對應提示。
+
+### 2. 區分「使用者資料」與「內建資源」路徑
+- **使用者資料**（`games.json`、`genres.json`、`covers/`）：統一存放於使用者本機的 `AppData\Local\MyGameLibrary`，解決 `PyInstaller` 重建 `dist` 目錄時資料遺失的問題，並避開桌面同步軟體的檔案鎖定衝突。
+- **程式內建資源**（`MyGameLibrary.ico`）：透過 `sys._MEIPASS` 動態解析打包後的唯讀資源路徑，確保視窗圖示在開發與打包環境皆能正常顯示。
+
+### 3. 自動化測試覆蓋（pytest）
+利用 `pytest` 內建的 `tmp_path` 隔離測試環境，驗證以下核心情境：
+- 遊戲新增、刪除與 UUID 識別管理
+- 跨實例重新載入的資料持久化（Persistence）驗證
+- 遊戲類型更名時的關聯資料同步更新
+- JSON 檔案語法損毀與空白欄位輸入的防呆處理
